@@ -44,7 +44,7 @@ class Checkout_Captcha {
             return;
         }
 
-        $this->fontPath = __DIR__.'/ARIAL.TTF';
+        $this->fontPath = __DIR__.'/deja.ttf';
 
         $this->captchaLength = $this->get_captcha_length();
 
@@ -203,7 +203,7 @@ class Checkout_Captcha {
 
         $image->setImageFormat('png');
         //phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-        echo $image;
+        echo $image->getImageBlob();
 
         $image->clear();
         $image->destroy();

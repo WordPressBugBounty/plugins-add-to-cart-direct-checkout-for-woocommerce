@@ -111,7 +111,7 @@ class Pi_Dcw_Menu{
                     <li>✓ Set unique success page per product</li>
                     </ul>
 
-                    <h4 class="pi-bottom-banner">💰 Only <?php echo esc_html(PI_DCW_PRICE); ?> <small>Billed yearly</small></h4>
+                    <h4 class="pi-bottom-banner">💰 Only <?php echo esc_html(PI_DCW_PRICE); ?></h4>
 
                     <div class="text-center pb-3">
                     <a class="btn btn-primary btn-md mt-2 mb-2" href="<?php echo esc_url( PI_DCW_BUY_URL ); ?>" target="_blank">🔓 Unlock Pro Now – Limited Time Price!</a>
