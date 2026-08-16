@@ -33,6 +33,7 @@ class Pi_Dcw_Menu{
     public function bootstrap_style() {
         wp_enqueue_script( $this->plugin_name."_quick_save", plugin_dir_url( __FILE__ ) . 'js/pisol-quick-save.js', array('jquery'), $this->version, 'all' );
 		wp_enqueue_style( $this->plugin_name."_bootstrap", plugin_dir_url( __FILE__ ) . 'css/bootstrap.css', array(), $this->version, 'all' );
+		wp_enqueue_style( $this->plugin_name."_promotion", plugin_dir_url( __FILE__ ) . 'css/promotion.css', array(), $this->version, 'all' );
 
 	}
 
@@ -81,50 +82,58 @@ class Pi_Dcw_Menu{
     function promotion(){
         ?>
         <?php if(  !pi_dcw_pro_check() ) : ?>
-        <div class="col-12 col-sm-12 col-md-4 pt-3 border-left">
-            
-           <div class="pi-shadow px-3 py-3 rounded">
-                <h2 id="pi-banner-tagline" class="mb-0 mt-3" style="color:#ccc !important;">
-                        <span class="d-block mb-4">⭐️⭐️⭐️⭐️⭐️</span>
-                        <span class="d-block mb-2">🚀 Trusted by <span style="color:#fff;">10,000+</span> WooCommerce Stores</span>
-                        <span class="d-block mb-2">Rated <span style="color:#fff;">4.9/5</span> – Users love it</span>
-                </h2>
-                <div class="inside mt-4">
-                    <ul class="text-left pisol-pro-feature-list mb-4">
-                    <li>✓ Works with Ajax Add to Cart button</li>
-                    <li>✓ Amazon-style Buy Now button behavior</li>
-                    <li>✓ Set custom redirects per product and variation</li>
-                    <li>✓ Product-level override for redirect rules</li>
-                    <li>✓ Disable redirect for specific products</li>
-                    <li>✓ Enable redirect only for selected products</li>
-                    <li>✓ Set different redirect pages per product</li>
-                    <li>✓ Customize Buy Now button label</li>
-                    <li>✓ Reposition Buy Now / Quick Purchase button</li>
-                    <li>✓ Auto-remove other cart items when using Buy Now</li>
-                    <li>✓ Change redirect page for Buy Now / Quick Purchase</li>
-                    <li>✓ Disable Buy Now button per product</li>
-                    <li>✓ Customize size & color of Quick View popup</li>
-                    <li>✓ Disable "Ship to a different address?" option</li>
-                    <li>✓ Remove fields from billing address</li>
-                    <li>✓ Remove fields from shipping address</li>
-                    <li>✓ Set any page as order success page</li>
-                    <li>✓ Set unique success page per product</li>
-                    </ul>
-
-                    <h4 class="pi-bottom-banner">💰 Only <?php echo esc_html(PI_DCW_PRICE); ?></h4>
-
-                    <div class="text-center pb-3">
-                    <a class="btn btn-primary btn-md mt-2 mb-2" href="<?php echo esc_url( PI_DCW_BUY_URL ); ?>" target="_blank">🔓 Unlock Pro Now – Limited Time Price!</a>
-                    </div>
+        <div class="col-12 col-sm-12 col-md-3 pt-3 border-left">
+            <div id="pisol-sidebar-banner" class="pisol-upgrade-banner">
+                <div class="pisol-badge">
+                    <span class="pisol-badge-icon">⚡</span> PRO
                 </div>
-            </div>
 
-            <div class="text-light text-center my-3">
-                <a href="<?php echo esc_url( PI_DCW_BUY_URL ); ?>" target="_blank">
-                    <?php new pisol_promotion('add_to_cart_installation_date'); ?>
+                <div class="pisol-rating">
+                    <div class="pisol-stars">★★★★★</div>
+                    <div class="pisol-rating-text">4.9/5 &middot; 10,000+ stores</div>
+                </div>
+
+                <h3 class="pisol-heading">Unlock the Full Power of the plugin</h3>
+                <p class="pisol-subheading">Everything you need to boost conversions</p>
+
+                <ul class="pisol-feature-list">
+                    <li>Works with Ajax Add to Cart button</li>
+                    <li>Amazon-style Buy Now button behavior</li>
+                    <li>Set custom redirects per product and variation</li>
+                    <li>Product-level override for redirect rules</li>
+                    <li>Disable redirect for specific products</li>
+                    <li>Enable redirect only for selected products</li>
+                    <li>Set different redirect pages per product</li>
+                    <li>Customize Buy Now button label</li>
+                    <li>Reposition Buy Now / Quick Purchase button</li>
+                    <li>Auto-remove other cart items when using Buy Now</li>
+                    <li>Change redirect page for Buy Now / Quick Purchase</li>
+                    <li>Disable Buy Now button per product</li>
+                    <li>Customize size and color of Quick View popup</li>
+                    <li>Disable "Ship to a different address?" option</li>
+                    <li>Remove fields from billing address</li>
+                    <li>Remove fields from shipping address</li>
+                    <li>Set any page as order success page</li>
+                    <li>Set unique success page per product</li>
+                </ul>
+
+                <div class="pisol-price-row">
+                    <span class="pisol-price"><?php echo esc_html(PI_DCW_PRICE); ?></span>
+                    <span class="pisol-price-note">only</span>
+                </div>
+
+                <a href="<?php echo esc_url( PI_DCW_PRODUCT_PAGE_URL ); ?>" target="_blank" class="pisol-cta-btn">
+                    Unlock Pro Now
+                    <span class="pisol-cta-arrow">→</span>
                 </a>
             </div>
 
+            <div class="text-light text-center my-3">
+                <a href="<?php echo esc_url( PI_DCW_PRODUCT_PAGE_URL ); ?>" target="_blank">
+                    <?php new pisol_promotion('add_to_cart_installation_date'); ?>
+                </a>
+            </div>
+            
         </div>
         <?php endif; ?>
         <?php
