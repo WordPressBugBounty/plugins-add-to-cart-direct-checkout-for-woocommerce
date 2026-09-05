@@ -78,7 +78,7 @@ class Class_Pi_Dcw_Checkout{
         $url = admin_url( 'admin.php?page=pi-dcw&tab=default#row_pi_dcw_single_page_checkout' );
 
         $this->settings = array(
-            array('field'=>'option_to_remove_qty_on_checkout', 'class'=> 'bg-dark opacity-75 text-light', 'class_title'=>'text-light font-weight-light h4', 'label'=>__('Change and Remove Quantity on checkout page <div class="pi-checkout-qty-edit-conflict-warning '.$warning.'">This options can\'t be used along with "<a href="'.$url.'" target="_blank">Enable single page checkout</a>" so disable the "Enable single page checkout" option in Basic Setting tab first</div>','pi-dcw'), 'type'=>'setting_category'),
+            array('field'=>'option_to_remove_qty_on_checkout', 'class'=> 'bg-dark opacity-75 text-light', 'class_title'=>'text-light font-weight-light h4', 'label'=>__('Change and Remove Quantity on checkout page','pi-dcw'), 'type'=>'setting_category', 'desc'=>'This options can\'t be used along with "<a href="'.$url.'" target="_blank">Enable single page checkout</a>" so disable the "Enable single page checkout" option in Basic Setting tab first'),
 
             array('field'=>'pi_dcw_remove_product_from_checkout_page','desc'=>__('It will show remove button before each product in the checkout page so customer can remove it without leaving checkout page','pi-dcw'), 'label'=>__('Remove product option on checkout page','pi-dcw'),'type'=>'switch','default'=>0, 'class'=>$disable),
 

@@ -80,7 +80,7 @@ class Pi_Dcw_Admin {
 	public function enqueue_styles() {
 
 
-		wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/pi-dcw-admin.css', array(), $this->version, 'all' );
+		wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/product-page.css', array(), $this->version, 'all' );
 
 	}
 
@@ -92,7 +92,7 @@ class Pi_Dcw_Admin {
 	public function enqueue_scripts() {
 
 
-		wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/pi-dcw-admin.js', array( 'jquery' ), $this->version, false );
+		
 
 	}
 

@@ -43,6 +43,7 @@
 				this.buttonChange();
 				this.addHidden();
 				this.buttonChange();
+				this.blockAddToCart();
 			}
 
 			this.checkIfVariable = function () {
@@ -142,6 +143,14 @@
 				if(message){
 					alert(message);
 				}
+			}
+
+			this.blockAddToCart = function (){
+				$(document).on('wc-blocks_added_to_cart', function(e, data){
+					if(pisol_dcw_setting.redirect_url){
+						window.location = pisol_dcw_setting.redirect_url
+					}
+				})
 			}
 		}
 	});

@@ -172,20 +172,7 @@ class Pi_Dcw_Public {
 		}
 		
 		if($global_redirect == 1){
-			$redirect_to = (int)$this->redirect_page;
-			if(empty($this->redirect_custom_url)){
-				if($redirect_to == 0 || $redirect_to == ""){
-					$url = wc_get_checkout_url();
-				}else{
-					$url = get_permalink($redirect_to);
-				}
-			}else{
-				if($this->custom_url == ""){
-					$url = wc_get_checkout_url();
-				}else{
-					$url = $this->custom_url;
-				}
-			}
+			$url = $this->global_redirect_url();
 		}
 
 		if ( ! isset( $_REQUEST['add-to-cart'] ) || ! is_numeric( $_REQUEST['add-to-cart'] ) ) {
@@ -248,6 +235,25 @@ class Pi_Dcw_Public {
 		return $params;
 	}
 
+	function global_redirect_url(){
+		$url = '';
+		$redirect_to = (int)$this->redirect_page;
+		if(empty($this->redirect_custom_url)){
+			if($redirect_to == 0 || $redirect_to == ""){
+				$url = wc_get_checkout_url();
+			}else{
+				$url = get_permalink($redirect_to);
+			}
+		}else{
+			if($this->custom_url == ""){
+				$url = wc_get_checkout_url();
+			}else{
+				$url = $this->custom_url;
+			}
+		}
+		return $url;
+	}
+
 	
 
 	/**
@@ -297,7 +303,8 @@ class Pi_Dcw_Public {
 		wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/pi-dcw-public.js', array( 'jquery' ), $this->version, false );
 
 		wp_localize_script( 'pi-dcw', 'pisol_dcw_setting', array(
-			'ajax_url'=> admin_url('admin-ajax.php')
+			'ajax_url'=> admin_url('admin-ajax.php'),
+			'redirect_url' => $this->global_redirect ? $this->global_redirect_url() : ''
 		));
 		
 	}

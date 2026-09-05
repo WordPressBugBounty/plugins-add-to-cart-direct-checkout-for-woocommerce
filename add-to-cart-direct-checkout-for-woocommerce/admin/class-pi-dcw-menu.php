@@ -32,48 +32,31 @@ class Pi_Dcw_Menu{
 
     public function bootstrap_style() {
         wp_enqueue_script( $this->plugin_name."_quick_save", plugin_dir_url( __FILE__ ) . 'js/pisol-quick-save.js', array('jquery'), $this->version, 'all' );
-		wp_enqueue_style( $this->plugin_name."_bootstrap", plugin_dir_url( __FILE__ ) . 'css/bootstrap.css', array(), $this->version, 'all' );
-		wp_enqueue_style( $this->plugin_name."_promotion", plugin_dir_url( __FILE__ ) . 'css/promotion.css', array(), $this->version, 'all' );
+		wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/pi-dcw-admin.js', array( 'jquery' ), $this->version, false );
+		
+        wp_enqueue_style( $this->plugin_name."_admin", plugin_dir_url( __FILE__ ) . 'css/admin.css', array(), $this->version, 'all' );
 
 	}
 
     function menu_option_page(){
         ?>
-        <div class="bootstrap-wrapper">
-        <div class="pisol-container mt-2">
-            <div class="pisol-row">
-                    <div class="col-12">
-                        <div class='bg-dark'>
-                        <div class="pisol-row">
-                            <div class="col-12 col-sm-2 py-2 d-flex align-items-center justify-content-center ">
-                                    <a href="https://www.piwebsolution.com/" target="_blank"><img  id="pi-logo" class="img-fluid ml-2" src="<?php echo esc_url( plugin_dir_url( __FILE__ ) ); ?>img/pi-web-solution.svg"></a>
-                            </div>
-                            <div class="col-12 col-sm-10 d-flex text-center small">
-                                <nav id="pisol-navbar" class="navbar navbar-expand-lg navbar-light mr-0 ml-auto">
-                                    <div>
-                                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                                            <?php do_action($this->plugin_name.'_tab'); ?>
-                                        </ul>
-                                    </div>
-                                </nav>
-                            </div>
-                        </div>
-                        </div>
-                    </div>
-            </div>
-            <div class="pisol-row">
-                <div class="col-12">
-                <div class="bg-light border pl-3 pr-3 pt-0">
-                    <div class="pisol-row">
-                        <div class="col">
-                        <?php do_action($this->plugin_name.'_tab_content'); ?>
-                        </div>
-                        <?php do_action($this->plugin_name.'_promotion'); ?>
-                    </div>
-                </div>
+        <div class="pisol-container">
+            <div class="pisol-header">
+                <div id="pisol-header-bar">
+                    <a href="https://www.piwebsolution.com/" target="_blank"><img id="pi-logo" class="pisol-img-fluid" src="<?php echo esc_url( plugin_dir_url( __FILE__ ) ); ?>img/pi-web-solution.svg"></a>
                 </div>
             </div>
-        </div>
+
+            <div class="pisol-left-sidebar">
+                <div id="pisol-side-menu" class="mb-4 rounded py-3 ">
+                    <?php do_action($this->plugin_name.'_tab'); ?>
+                </div>
+                <?php do_action($this->plugin_name.'_promotion'); ?>
+            </div>
+
+            <div class="pisol-content">
+                <?php do_action($this->plugin_name.'_tab_content'); ?>
+            </div>
         </div>
         <?php
         $this->support();
@@ -82,7 +65,6 @@ class Pi_Dcw_Menu{
     function promotion(){
         ?>
         <?php if(  !pi_dcw_pro_check() ) : ?>
-        <div class="col-12 col-sm-12 col-md-3 pt-3 border-left">
             <div id="pisol-sidebar-banner" class="pisol-upgrade-banner">
                 <div class="pisol-badge">
                     <span class="pisol-badge-icon">⚡</span> PRO
@@ -108,6 +90,11 @@ class Pi_Dcw_Menu{
                     <li>Reposition Buy Now / Quick Purchase button</li>
                     <li>Auto-remove other cart items when using Buy Now</li>
                     <li>Change redirect page for Buy Now / Quick Purchase</li>
+                </ul>
+
+                <details class="pisol-more-features">
+                <summary>Show more..</summary>
+                <ul class="pisol-feature-list pisol-feature-list-extra">
                     <li>Disable Buy Now button per product</li>
                     <li>Customize size and color of Quick View popup</li>
                     <li>Disable "Ship to a different address?" option</li>
@@ -116,6 +103,7 @@ class Pi_Dcw_Menu{
                     <li>Set any page as order success page</li>
                     <li>Set unique success page per product</li>
                 </ul>
+                </details>
 
                 <div class="pisol-price-row">
                     <span class="pisol-price"><?php echo esc_html(PI_DCW_PRICE); ?></span>
@@ -127,14 +115,6 @@ class Pi_Dcw_Menu{
                     <span class="pisol-cta-arrow">→</span>
                 </a>
             </div>
-
-            <div class="text-light text-center my-3">
-                <a href="<?php echo esc_url( PI_DCW_PRODUCT_PAGE_URL ); ?>" target="_blank">
-                    <?php new pisol_promotion('add_to_cart_installation_date'); ?>
-                </a>
-            </div>
-            
-        </div>
         <?php endif; ?>
         <?php
     }

@@ -1,11 +1,35 @@
 .pisol_quick_view_button {
-    padding: 10px 15px !important;
-    margin-top: 10px;
-    margin-bottom: 10px;
-    display: block !important;
-    text-align: center;
-    width: 100% !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin:10px auto !important;
+    max-width:200px;
+
+    min-height: 46px;
+    padding: 0 24px;
+
+    border: 0;
+    border-radius: 8px;
+
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.2px;
+
     cursor: pointer;
+    text-decoration: none;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        filter 0.2s ease;
+}
+
+.pisol_quick_view_button:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.03);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
 }
 
 .pisol-quick-view-box {

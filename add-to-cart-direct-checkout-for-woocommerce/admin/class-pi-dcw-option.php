@@ -41,7 +41,7 @@ class Class_Pi_Dcw_Option{
         add_action($this->plugin_name.'_tab', array($this,'tab'),1);
 
         $this->settings = array(
-            array('field'=>'sunday', 'class'=> 'bg-dark opacity-75 text-light', 'class_title'=>'text-light font-weight-light h4', 'label'=>__('Single page / One page Checkout setting<br>(Your checkout page should be made using [woocommerce_checkout] shortcode  and not by WooCommerce content block) ','pi-dcw'), 'type'=>'setting_category'),
+            array('field'=>'sunday', 'class'=> 'bg-dark opacity-75 text-light', 'class_title'=>'text-light font-weight-light h4', 'label'=>__('Single page / One page Checkout setting','pi-dcw'), 'type'=>'setting_category', 'desc'=>"Your checkout page should be made using <b>[woocommerce_checkout]</b> shortcode  and not by WooCommerce content block"),
 
             array('field'=>'pi_dcw_disable_cart','desc'=>__('Disable cart page, so all the cart page will be redirected to checkout page','pi-dcw'), 'label'=>__('Disable cart page','pi-dcw'),'type'=>'switch', 'default'=>1),
 
