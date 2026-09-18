@@ -67,25 +67,10 @@ class Class_Pi_Dcw_Option{
         
     }
 
-    function get_pages(){
-        $pages = get_posts(array('numberposts' => -1, 'post_type' => 'page'));
-        $pages_array = array(""=>__("Select page","pi-dcw"));
-        if($pages){
-            foreach ( $pages as $page ) {
-                $pages_array[$page->ID] = $page->post_title;
-            }
-        }
-        return $pages_array;
-    }
-
-    
-
     function register_settings(){   
-
         foreach($this->settings as $setting){
             register_setting( $this->setting_key, $setting['field']);
         }
-    
     }
 
     function tab(){
@@ -109,6 +94,17 @@ class Class_Pi_Dcw_Option{
         <input type="submit" class="my-3 btn btn-primary btn-md" value="Save Option" />
         </form>
        <?php
+    }
+
+    function get_pages(){
+        $pages = get_posts(array('numberposts' => -1, 'post_type' => 'page'));
+        $pages_array = array(""=>__("Select page","pi-dcw"));
+        if($pages){
+            foreach ( $pages as $page ) {
+                $pages_array[$page->ID] = $page->post_title;
+            }
+        }
+        return $pages_array;
     }
 
     

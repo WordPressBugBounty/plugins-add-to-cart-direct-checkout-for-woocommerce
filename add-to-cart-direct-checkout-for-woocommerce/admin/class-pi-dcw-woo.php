@@ -105,33 +105,33 @@ class Pi_Dcw_Pro_Woo {
 			}
 			echo '</div>';
 
-	   }
+	}
 
-	   function order_preparation_days_save( $post_id ) {
-			$product = wc_get_product( $post_id );
+	function order_preparation_days_save( $post_id ) {
+		$product = wc_get_product( $post_id );
 
-			$product_redirect = ((isset( $_POST['pi_dcw_product_redirect'] )) ? $_POST['pi_dcw_product_redirect'] : 0);
-			$product->update_meta_data( 'pi_dcw_product_redirect', sanitize_text_field( $product_redirect ) );
-			
-			$overwrite_global = ((isset( $_POST['pi_dcw_product_overwrite_global'] )) ? $_POST['pi_dcw_product_overwrite_global'] : 0);
-			$product->update_meta_data( 'pi_dcw_product_overwrite_global', sanitize_text_field( $overwrite_global ) );
-			
-			$page = ((isset( $_POST['pi_dcw_product_redirect_to_page'] )) ? $_POST['pi_dcw_product_redirect_to_page'] : 0);
-			$product->update_meta_data( 'pi_dcw_product_redirect_to_page', sanitize_text_field( $page ) );
-			
-			$product->save();
-	   }
+		$product_redirect = ((isset( $_POST['pi_dcw_product_redirect'] )) ? $_POST['pi_dcw_product_redirect'] : 0);
+		$product->update_meta_data( 'pi_dcw_product_redirect', sanitize_text_field( $product_redirect ) );
+		
+		$overwrite_global = ((isset( $_POST['pi_dcw_product_overwrite_global'] )) ? $_POST['pi_dcw_product_overwrite_global'] : 0);
+		$product->update_meta_data( 'pi_dcw_product_overwrite_global', sanitize_text_field( $overwrite_global ) );
+		
+		$page = ((isset( $_POST['pi_dcw_product_redirect_to_page'] )) ? $_POST['pi_dcw_product_redirect_to_page'] : 0);
+		$product->update_meta_data( 'pi_dcw_product_redirect_to_page', sanitize_text_field( $page ) );
+		
+		$product->save();
+	}
 	
-	   function get_pages(){
-        $pages = get_pages( );
-        $pages_array = array(""=>__('Select page','pi-dcw'));
-        if($pages){
-            foreach ( $pages as $page ) {
-                $pages_array[$page->ID] = $page->post_title;
-            }
-        }
-        return $pages_array;
-    	}
+	function get_pages(){
+		$pages = get_pages( );
+		$pages_array = array(""=>__('Select page','pi-dcw'));
+		if($pages){
+			foreach ( $pages as $page ) {
+				$pages_array[$page->ID] = $page->post_title;
+			}
+		}
+		return $pages_array;
+	}
 }
 
 new Pi_Dcw_Pro_Woo();

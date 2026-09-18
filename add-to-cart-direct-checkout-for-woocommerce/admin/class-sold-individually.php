@@ -63,13 +63,6 @@ class SoldIndividuallyBackend{
 		<?php
 	}
 
-	public function save_field_to_product( $post_id ) {
-		$sold_individually_apply_variations = ! empty( $_POST['_dcw_sold_individually_variable'] ) && ! empty( $_POST['_sold_individually'] ) ? 'yes' : 'no';
-		$product = wc_get_product( $post_id );
-		$product->update_meta_data( '_dcw_sold_individually_variable', $sold_individually_apply_variations );
-		$product->save();
-	}
-
 	public function add_field_to_variation_product( $loop, $variation_data, $variation ) {
 		$variation_object = wc_get_product( $variation->ID );
 		?>
@@ -97,6 +90,13 @@ class SoldIndividuallyBackend{
 		$variation = wc_get_product( $variation );
 		$variation->update_meta_data( '_dcw_sold_individually_variation', $sold_variation_individually );
 		$variation->save();
+	}
+
+	public function save_field_to_product( $post_id ) {
+		$sold_individually_apply_variations = ! empty( $_POST['_dcw_sold_individually_variable'] ) && ! empty( $_POST['_sold_individually'] ) ? 'yes' : 'no';
+		$product = wc_get_product( $post_id );
+		$product->update_meta_data( '_dcw_sold_individually_variable', $sold_individually_apply_variations );
+		$product->save();
 	}
 
 }

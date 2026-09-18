@@ -19,8 +19,6 @@ class Class_Pi_Dcw_AddToCart{
 
     public $tab;
 
-   
-    
     private $pro_version = false;
 
     function __construct($plugin_name){
@@ -62,15 +60,10 @@ class Class_Pi_Dcw_AddToCart{
         add_filter('woocommerce_product_add_to_cart_text', array($this, 'add_product_loop'), 10, 2);
     }
 
-   
-    
-
     function register_settings(){   
-
         foreach($this->settings as $setting){
             register_setting( $this->setting_key, $setting['field']);
         }
-    
     }
 
     function tab(){
@@ -94,10 +87,6 @@ class Class_Pi_Dcw_AddToCart{
         <input type="submit" class="my-3 btn btn-primary btn-md" value="Save Option" />
         </form>
        <?php
-    }
-
-    function add_product_single($text, $product){
-        return $this->add_product_text($text, $product, 'single');
     }
 
     function add_product_loop($text, $product){
@@ -135,7 +124,11 @@ class Class_Pi_Dcw_AddToCart{
         }
   
         return $text;
-      }
+    }
+
+    function add_product_single($text, $product){
+        return $this->add_product_text($text, $product, 'single');
+    }
     
 }
 

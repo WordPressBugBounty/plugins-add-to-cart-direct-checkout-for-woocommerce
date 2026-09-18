@@ -56,6 +56,10 @@ class Pi_Dcw_Admin {
 		add_action('admin_init', array($this,'plugin_redirect'));
 	}
 
+	public function register_menu(){
+		$obj =	new Pi_Dcw_Menu($this->plugin_name, $this->version);	
+	}
+
 	function plugin_redirect(){
 		if (get_option('pi_dcw_do_activation_redirect', false)) {
 			delete_option('pi_dcw_do_activation_redirect');
@@ -66,11 +70,12 @@ class Pi_Dcw_Admin {
 		}
 	}
 
-	
-	public function register_menu(){
-		$obj =	new Pi_Dcw_Menu($this->plugin_name, $this->version);	
-	}
-
+	/**
+	 * Register the JavaScript for the admin area.
+	 *
+	 * @since    1.0.0
+	 */
+	public function enqueue_scripts() { }
 
 	/**
 	 * Register the stylesheets for the admin area.
@@ -78,22 +83,7 @@ class Pi_Dcw_Admin {
 	 * @since    1.0.0
 	 */
 	public function enqueue_styles() {
-
-
 		wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/product-page.css', array(), $this->version, 'all' );
-
-	}
-
-	/**
-	 * Register the JavaScript for the admin area.
-	 *
-	 * @since    1.0.0
-	 */
-	public function enqueue_scripts() {
-
-
-		
-
 	}
 
 }

@@ -143,14 +143,10 @@ class Class_Pi_Dcw_Checkout{
         return $pages_array;
     }
 
-    
-
     function register_settings(){   
-
         foreach($this->settings as $setting){
             register_setting( $this->setting_key, $setting['field']);
         }
-    
     }
 
     function tab(){

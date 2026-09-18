@@ -109,8 +109,6 @@ class Class_Pi_Dcw_Buy_Now{
         </form>
        <?php
     }
-
-   
 }
 
 add_action('init', function(){

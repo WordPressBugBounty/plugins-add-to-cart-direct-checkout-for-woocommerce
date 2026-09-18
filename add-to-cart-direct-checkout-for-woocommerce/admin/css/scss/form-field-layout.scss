@@ -40,6 +40,8 @@
 
 .field-type-setting_category, .field-type-group{
 
+    border-left: 4px solid var(--pisol-primary-color);
+
      > .pisol-form-label-col{
         display:grid;
         grid-template-columns: 1fr 1fr;
