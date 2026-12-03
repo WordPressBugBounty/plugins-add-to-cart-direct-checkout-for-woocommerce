@@ -2,8 +2,8 @@
 Contributors: rajeshsingh520
 Tags: WooCommerce direct checkout, direct checkout, WooCommerce Single Page Checkout, one page checkout, redirect to checkout
 Requires at least: 3.0.1
-Tested up to: 7.1
-Stable tag: 2.2.9
+Tested up to: 7.2
+Stable tag: 2.2.10
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -209,6 +209,10 @@ Yes, in the PRO version, the Buy Now button can mimic Amazon-style behavior. Whe
 You can stop spam in WooCommerce orders by enabling the option "Enable CAPTCHA on checkout page" in the Checkout settings tab. This will show a simple CAPTCHA on the checkout page so that only humans can place orders.
 
 == Changelog ==
+
+= 2.2.10 =
+* Tested for WC 11.3
+* Tested for WP 7.2
 
 = 2.2.7 =
 * Tested for WC 11
